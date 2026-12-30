@@ -16,6 +16,7 @@ import android.os.Bundle;
 import android.print.PrintAttributes;
 import android.print.PrintManager;
 import android.provider.Settings;
+import android.util.Base64;
 import android.view.WindowInsets;
 import android.webkit.JavascriptInterface;
 import android.webkit.RenderProcessGoneDetail;
@@ -193,13 +194,18 @@ public class MainActivity extends Activity {
             if (pendingOpen != null) pendingOpen.onReceiveValue(null);
             pendingOpen = callback;
             try {
-                startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), OPEN);
+                startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType(wantsPdf(params) ? "application/pdf" : "*/*"), OPEN);
                 return true;
             } catch (ActivityNotFoundException e) {
                 pendingOpen = null;
                 return false;
             }
         }
+    }
+
+    private static boolean wantsPdf(WebChromeClient.FileChooserParams params) {
+        String[] types = params.getAcceptTypes();
+        return types != null && types.length > 0 && "application/pdf".equals(types[0]);
     }
 
     /** Called from app.js as NativeApp.*, on a background thread. */
@@ -221,6 +227,18 @@ public class MainActivity extends Activity {
         public void print(String title) {
             runOnUiThread(() -> getSystemService(PrintManager.class)
                     .print(title, web.createPrintDocumentAdapter(title), new PrintAttributes.Builder().setMediaSize(PrintAttributes.MediaSize.ISO_A4).build()));
+        }
+
+        @JavascriptInterface
+        public void openPdf(String name, String base64) {
+            Uri uri;
+            try {
+                uri = PdfProvider.put(MainActivity.this, name, Base64.decode(base64, Base64.DEFAULT));
+            } catch (IOException e) {
+                runOnUiThread(() -> Toast.makeText(MainActivity.this, "Could not open the PDF. Free some storage and try again.", Toast.LENGTH_LONG).show());
+                return;
+            }
+            runOnUiThread(() -> start(new Intent(Intent.ACTION_VIEW).setDataAndType(uri, "application/pdf").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)));
         }
 
         @JavascriptInterface

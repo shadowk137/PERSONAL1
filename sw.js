@@ -1,6 +1,6 @@
 // Keeps the app working offline. Online, files are always checked for a newer version first.
-const CACHE = 'rent-manager-pro-v4';
-const FILES = ['./', './index.html', './styles.css', './core.js', './app.js', './manifest.json', './icon-192.png', './icon-512.png'];
+const CACHE = 'rent-manager-pro-v6';
+const FILES = ['./', './index.html', './styles.css', './core.js', './drive.js', './app.js', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))));
@@ -12,7 +12,7 @@ self.addEventListener('activate', (e) => {
     .then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', (e) => {
-  // Sync requests to Google are left alone.
+  // Requests to Google are left alone.
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== self.location.origin) return;
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);

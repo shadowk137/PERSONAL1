@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'self' https://oauth2.googleapis.com https://www.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Rent Manager Pro</title>
 <meta name="description" content="Tenants, rent, receipts and reminders. Works offline.">
 <meta name="theme-color" content="#0f2f2d">
@@ -85,7 +85,9 @@
 
 <div id="toast" class="toast" role="status" popover="manual"></div>
 
+<input type="file" id="pdf-file" accept="application/pdf" hidden>
 <script src="core.js"></script>
+<script src="drive.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -32,7 +32,7 @@ public class ReminderReceiver extends BroadcastReceiver {
             double[] owed = r.owed(YearMonth.from(now));
             if (owed[0] > 0) {
                 int n = (int) owed[0];
-                show(context, n == 1 ? "1 tenant has rent due" : n + " tenants have rent due", rupees(owed[1]) + " still to collect this month");
+                show(context, n == 1 ? "1 tenant has rent due" : n + " tenants have rent due", rupees(owed[1]) + " still to collect");
             }
         }
         schedule(context);

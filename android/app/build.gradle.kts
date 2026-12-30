@@ -10,7 +10,7 @@ abstract class CopyWeb @Inject constructor(private val fs: FileSystemOperations)
     @TaskAction fun copy() { fs.sync { from(source); into(output) } }
 }
 val copyWeb = tasks.register<CopyWeb>("copyWeb") {
-    source.from(listOf("index.html", "styles.css", "core.js", "app.js", "icon-192.png").map { rootProject.file("../$it") })
+    source.from(listOf("index.html", "styles.css", "core.js", "drive.js", "app.js", "icon-192.png").map { rootProject.file("../$it") })
 }
 androidComponents.onVariants { it.sources.assets?.addGeneratedSourceDirectory(copyWeb, CopyWeb::output) }
 
@@ -25,8 +25,8 @@ android {
         applicationId = "com.surajd.rentmanager"
         minSdk = 26
         targetSdk = 36
-        versionCode = 4
-        versionName = "4.0"
+        versionCode = 5
+        versionName = "5.0"
     }
     signingConfigs {
         if (signing.isNotEmpty()) create("release") {
