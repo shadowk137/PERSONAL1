@@ -1,13 +1,13 @@
 {
   "name": "Rent Manager Pro",
-  "short_name": "RentManager",
+  "short_name": "Rent Manager",
   "description": "Tenant, payment, receipt and reminder manager",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait-primary",
-  "background_color": "#1a2744",
-  "theme_color": "#1a2744",
+  "orientation": "any",
+  "background_color": "#0f2f2d",
+  "theme_color": "#0f2f2d",
   "icons": [
     {
       "src": "icon-192.png",
@@ -21,5 +21,6 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
-  ]
+  ],
+  "id": "./index.html"
 }

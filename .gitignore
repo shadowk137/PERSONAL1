@@ -1,0 +1,9 @@
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+# The signing key must never be published. Keep your own copy somewhere safe.
+android/signing/
+dist/
+# Backups hold tenants' personal details.
+RentManager*_Backup_*.json
